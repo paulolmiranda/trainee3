@@ -46,3 +46,8 @@ postgres-data/
 *.tmp
 *.temp
 ~$*
+node_modules/
+desktop.ini
+*.sqlite3
+database.sqlite
+.cache/
