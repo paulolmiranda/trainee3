@@ -1,0 +1,94 @@
+<form #formControle="ngForm" (ngSubmit)="salvar()">
+  
+  <div>
+    <label>Nome:</label>
+    <input type="text" name="nome" [(ngModel)]="dadosCliente.nome" #nomeModel="ngModel" required>
+    
+    @if (nomeModel.invalid && nomeModel.touched) {
+      <small style="color: red;">O nome é obrigatório!</small>
+    }
+  </div>
+
+  <div>
+    <label>Email:</label>
+    <input type="email" name="email" [(ngModel)]="dadosCliente.email" #emailModel="ngModel" required>
+
+    @if (emailModel.invalid && emailModel.touched) {
+      <small style="color: red;">O email é obrigatório!</small>
+    }
+  </div>
+
+  <div>
+    <label>Idade:</label>
+    <input type="number" name="idade" [(ngModel)]="dadosCliente.idade" #idadeModel="ngModel" required>
+
+    @if (idadeModel.invalid && idadeModel.touched) {
+      <small style="color: red;">A idade é obrigatória!</small>
+    }
+  </div>
+
+  <div>
+    <label>Telefone:</label>
+    <input type="tel" name="telefone" [(ngModel)]="dadosCliente.telefone" #telefoneModel="ngModel" required>
+    
+    @if (telefoneModel.invalid && telefoneModel.touched) {
+      <small style="color: red;">O telefone é obrigatório!</small>
+    }
+  </div>
+
+  <div>
+    <label>CPF:</label>
+    <input type="text" name="cpf" [(ngModel)]="dadosCliente.cpf" #cpfModel="ngModel" required>
+    
+    @if (cpfModel.invalid && cpfModel.touched) {
+      <small style="color: red;">O CPF é obrigatório!</small>
+    }
+  </div>
+
+  <div>
+    <label>Data de Nascimento:</label>
+    <input type="date" name="data_nascimento" [(ngModel)]="dadosCliente.data_nascimento" #dataNascModel="ngModel" required>
+    
+    @if (dataNascModel.invalid && dataNascModel.touched) {
+      <small style="color: red;">A data de nascimento é obrigatória!</small>
+    }
+  </div>
+
+  <div>
+    <label>CEP:</label>
+    <input type="text" name="cep" [(ngModel)]="dadosCliente.cep" #cepModel="ngModel" required>
+    
+    @if (cepModel.invalid && cepModel.touched) {
+      <small style="color: red;">O CEP é obrigatório!</small>
+    }
+  </div>
+
+  <div>
+    <label>Endereço:</label>
+    <input type="text" name="endereco" [(ngModel)]="dadosCliente.endereco" #enderecoModel="ngModel" required>
+    
+    @if (enderecoModel.invalid && enderecoModel.touched) {
+      <small style="color: red;">O endereço é obrigatório!</small>
+    }
+  </div>
+
+  <div>
+    <label>Senha:</label>
+    <input type="password" name="senha" [(ngModel)]="dadosCliente.senha" #senhaModel="ngModel" required>
+    
+    @if (senhaModel.invalid && senhaModel.touched) {
+      <small style="color: red;">A senha é obrigatória!</small>
+    }
+  </div>
+
+  <div>
+    <input type="checkbox" name="termos_lgpd" [(ngModel)]="dadosCliente.termos_lgpd" #termosModel="ngModel" required>
+    <label>Concordo com os Termos de Uso e Política de Privacidade (LGPD)</label>
+    
+    @if (termosModel.invalid && termosModel.touched) {
+      <small style="color: red;">Você precisa aceitar os termos!</small>
+    }
+  </div>
+
+  <button type="submit" [disabled]="formControle.invalid">Enviar</button>
+</form>
