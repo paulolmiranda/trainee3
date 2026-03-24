@@ -1,0 +1,210 @@
+<form #formulario="ngForm">
+
+  <h2>Cadastro do livro</h2>
+
+  <div>
+    <label for="nome">Nome do funcionario</label>
+    <input
+      type="text"
+      id="nome"
+      name="nome"
+      ngModel
+      #campoNome="ngModel"
+      required
+      minlength="3"
+    >
+
+    <div *ngIf="campoNome.invalid && campoNome.touched">
+      <small *ngIf="campoNome.errors?.['required']">O nome é obrigatório.</small>
+      <small *ngIf="campoNome.errors?.['minlength']">Mínimo de 3 caracteres.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="email">E-mail do funcionario</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      ngModel
+      #campoEmail="ngModel"
+      required
+      email
+    >
+
+    <div *ngIf="campoEmail.invalid && campoEmail.touched">
+      <small *ngIf="campoEmail.errors?.['required']">O e-mail é obrigatório.</small>
+      <small *ngIf="campoEmail.errors?.['email']">Digite um e-mail válido.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="senha">Senha</label>
+    <input
+      type="password"
+      id="senha"
+      name="senha"
+      ngModel
+      #campoSenha="ngModel"
+      required
+      minlength="6"
+    >
+
+    <div *ngIf="campoSenha.invalid && campoSenha.touched">
+      <small *ngIf="campoSenha.errors?.['required']">A senha é obrigatória.</small>
+      <small *ngIf="campoSenha.errors?.['minlength']">Mínimo de 6 caracteres.</small>
+    </div>
+  </div>
+ <div>
+
+  <h2>Dados do livro</h2>
+    <label for="nome">Nome do livro</label>
+    <input
+      type="text"
+      id="nome"
+      name="nome"
+      ngModel
+      #campoNome="ngModel"
+      required
+      minlength="3"
+    >
+
+    <div *ngIf="campoNome.invalid && campoNome.touched">
+      <small *ngIf="campoNome.errors?.['required']">O nome é obrigatório.</small>
+      <small *ngIf="campoNome.errors?.['minlength']">Mínimo de 3 caracteres.</small>
+    </div>
+  </div>
+  <div>
+    <label for="idade">Quantidade de páginas</label>
+    <input
+      type="number"
+      id="idade"
+      name="idade"
+      ngModel
+      #campoIdade="ngModel"
+      required
+      min="18"
+      max="100000"
+    >
+
+    <div *ngIf="campoIdade.invalid && campoIdade.touched">
+      <small *ngIf="campoIdade.errors?.['required']">A quantidade de páginas é obrigatória.</small>
+      <small *ngIf="campoIdade.errors?.['min']">A quantidade de páginas mínima é 1.</small>
+      <small *ngIf="campoIdade.errors?.['max']">A quantidade de páginas máxima é 10000.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="Publicação">Data de Publicação</label>
+    <input
+      type="date"
+      id="Publicacao"
+      name="Publicacao"
+      ngModel
+      #campoPublicacao="ngModel"
+      required
+    >
+
+    <div *ngIf="campoPublicacao.invalid && campoPublicacao.touched">
+      <small *ngIf="campoPublicacao.errors?.['required']">A data é obrigatória.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="Descricao">Descrição</label>
+    <textarea
+      id="Descricao"
+      name="Descricao"
+      ngModel
+      #campoDescricao="ngModel"
+      required
+      minlength="10"
+    ></textarea>
+
+    <div *ngIf="campoDescricao.invalid && campoDescricao.touched">
+      <small *ngIf="campoDescricao.errors?.['required']">A descrição é obrigatória.</small>
+      <small *ngIf="campoDescricao.errors?.['minlength']">Mínimo de 10 caracteres.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="Genero">Gênero</label>
+    <select
+      id="Genero"
+      name="Genero"
+      ngModel
+      #campoGenero="ngModel"
+      required
+    >
+      <option [ngValue]="null">Selecione</option>
+      <option [ngValue]="'cruzeiro'">Thriller</option>
+      <option [ngValue]="'lorena'">Romance</option>
+      <option [ngValue]="'cachoeira'">Aventura</option>
+      <option [ngValue]="'ficcao'">Ficção Científica</option>
+      <option [ngValue]="'terror'">Terror</option>
+    </select>
+
+    <div *ngIf="campoGenero.invalid && campoGenero.touched">
+      <small *ngIf="campoGenero.errors?.['required']">Selecione um gênero.</small>
+    </div>
+  </div>
+
+  <div>
+  <label>
+    <input
+      type="checkbox"
+      name="aceite"
+      ngModel
+      #campoAceite="ngModel"
+    >
+    Estar no ranking dos mais vendidos
+  </label>
+</div>
+
+  <div>
+    <p>Gênero da autora</p>
+
+    <label>
+      <input
+        type="radio"
+        name="genero"
+        value="feminino"
+        ngModel
+        #campoGenero="ngModel"
+        required
+      >
+      Feminino
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="genero"
+        value="masculino"
+        ngModel
+        required
+      >
+      Masculino
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="genero"
+        value="Nao informado"
+        ngModel
+        required
+      >
+      Não informado
+    </label>
+
+    <div *ngIf="campoGenero.invalid && campoGenero.touched">
+      <small *ngIf="campoGenero.errors?.['required']">Selecione um gênero.</small>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="formulario.invalid">
+    Enviar
+  </button>
+
+</form>
