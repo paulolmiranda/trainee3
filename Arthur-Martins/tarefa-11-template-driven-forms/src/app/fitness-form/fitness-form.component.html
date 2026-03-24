@@ -1,0 +1,102 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)" class="form-container">
+
+  <h2>Cadastro Fitness</h2>
+
+  <!-- Dados pessoais -->
+  <div class="form-group">
+    <h3>Dados Pessoais</h3>
+
+    <div class="row">
+      <div class="field">
+        <label>Nome</label>
+        <input type="text" name="nome" [(ngModel)]="user.nome" required #nome="ngModel"/>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="user.email" required email #email="ngModel"/>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Idade</label>
+        <input type="number" name="idade" [(ngModel)]="user.idade" required min="1" #idade="ngModel"/>
+      </div>
+
+      <div class="field">
+        <label>Peso (kg)</label>
+        <input type="number" name="peso" [(ngModel)]="user.peso" required/>
+      </div>
+
+      <div class="field">
+        <label>Altura (cm)</label>
+        <input type="number" name="altura" [(ngModel)]="user.altura" required/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Objetivo -->
+  <div class="form-group">
+    <h3>Objetivo</h3>
+
+    <div class="row">
+      <label><input type="radio" name="objetivo" value="emagrecer" [(ngModel)]="user.objetivo"/> Emagrecer</label>
+      <label><input type="radio" name="objetivo" value="ganhar" [(ngModel)]="user.objetivo"/> Ganhar massa</label>
+      <label><input type="radio" name="objetivo" value="manter" [(ngModel)]="user.objetivo"/> Manter</label>
+    </div>
+  </div>
+
+  <!-- Atividade -->
+  <div class="form-group">
+    <h3>Atividade</h3>
+
+    <div class="row">
+      <div class="field">
+        <label>Nível</label>
+        <select name="nivelAtividade" [(ngModel)]="user.nivelAtividade" required>
+          <option value="">Selecione</option>
+          <option value="sedentario">Sedentário</option>
+          <option value="moderado">Moderado</option>
+          <option value="ativo">Ativo</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Frequência</label>
+        <select name="frequencia" [(ngModel)]="user.frequencia" required>
+          <option value="">Selecione</option>
+          <option value="1-2">1-2 dias</option>
+          <option value="3-4">3-4 dias</option>
+          <option value="5+">5+ dias</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Treinos -->
+  <div class="form-group">
+    <h3>Treinos</h3>
+
+    <div class="row">
+      <label><input type="checkbox" value="musculacao" (change)="onCheckboxChange($event)"/> Musculação</label>
+      <label><input type="checkbox" value="cardio" (change)="onCheckboxChange($event)"/> Cardio</label>
+      <label><input type="checkbox" value="funcional" (change)="onCheckboxChange($event)"/> Funcional</label>
+      <label><input type="checkbox" value="crossfit" (change)="onCheckboxChange($event)"/> Crossfit</label>
+    </div>
+
+    <label class="checkbox">
+      <input type="checkbox" name="restricoes" [(ngModel)]="user.restricoes"/>
+      Possui restrições físicas
+    </label>
+  </div>
+
+  <!-- Observações -->
+  <div class="form-group">
+    <h3>Observações</h3>
+    <textarea name="observacoes" [(ngModel)]="user.observacoes"></textarea>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Enviar</button>
+
+</form>
