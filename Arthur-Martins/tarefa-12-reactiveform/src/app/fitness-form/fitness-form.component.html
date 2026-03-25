@@ -1,0 +1,108 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <h2>Cadastro Fitness</h2>
+
+  <!-- Linha 1 -->
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nome</label>
+      <input type="text" formControlName="nome">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email">
+    </div>
+  </div>
+
+  <!-- Linha 2 -->
+  <div class="form-row">
+    <div class="form-group">
+      <label>Idade</label>
+      <input type="number" formControlName="idade">
+    </div>
+
+    <div class="form-group">
+      <label>Peso</label>
+      <input type="number" formControlName="peso">
+    </div>
+
+    <div class="form-group">
+      <label>Altura</label>
+      <input type="number" formControlName="altura">
+    </div>
+  </div>
+
+  <!-- Objetivo -->
+  <div class="form-group">
+    <label>Objetivo</label>
+    <div class="radio-group">
+      <label><input type="radio" value="emagrecer" formControlName="objetivo"> Emagrecer</label>
+      <label><input type="radio" value="massa" formControlName="objetivo"> Ganhar Massa</label>
+    </div>
+  </div>
+
+  <!-- Linha 3 -->
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nível</label>
+      <select formControlName="nivelAtividade">
+        <option value="">Selecione</option>
+        <option value="iniciante">Iniciante</option>
+        <option value="intermediario">Intermediário</option>
+        <option value="avancado">Avançado</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Frequência</label>
+      <select formControlName="frequencia">
+        <option value="">Selecione</option>
+        <option value="3x">3x</option>
+        <option value="4x">4x</option>
+        <option value="5x">5x</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Checkbox -->
+  <div class="form-group">
+    <label>
+      <input type="checkbox" formControlName="restricoes">
+      Possui restrições físicas
+    </label>
+  </div>
+
+  <!-- Treinos -->
+  <div class="form-group" formArrayName="treinos">
+    <label>Tipos de treino</label>
+    <div class="treinos">
+      <label><input type="checkbox" [formControlName]="0"> Musculação</label>
+      <label><input type="checkbox" [formControlName]="1"> Cardio</label>
+      <label><input type="checkbox" [formControlName]="2"> Funcional</label>
+      <label><input type="checkbox" [formControlName]="3"> Crossfit</label>
+    </div>
+  </div>
+
+  <!-- Observações -->
+  <div class="form-group">
+    <label>Observações</label>
+    <textarea formControlName="observacoes"></textarea>
+  </div>
+
+  <!-- Extras -->
+  <div class="form-row" formGroupName="extras">
+    <div class="form-group">
+      <label>Suplemento</label>
+      <input type="text" formControlName="suplemento">
+    </div>
+
+    <div class="form-group">
+      <label>Alergia</label>
+      <input type="text" formControlName="alergia">
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Enviar</button>
+
+</form>
