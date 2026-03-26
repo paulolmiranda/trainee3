@@ -1,0 +1,178 @@
+<form [formGroup]="formulario" (ngSubmit)="enviar()" >
+
+  <h2>Cadastro do livro</h2>
+  <div>
+    <label>Nome do funcionario</label>
+    <input type="text" formControlName="nomeFuncionario" >
+
+    <div class="alert alert-danger" *ngIf="formulario.get('nomeFuncionario')?.invalid && formulario.get('nomeFuncionario')?.touched">
+      Nome do funcionario é obrigatório e deve ter no mínimo 3 caracteres
+    </div>
+  </div>
+
+  <div>
+    <label>E-mail do funcionario</label>
+    <input  type="email" formControlName="email" >
+
+    <div class="alert alert-danger" *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched">
+     email invalido
+    </div>
+  </div>
+
+  <div>
+    <label>Senha</label>
+    <input type="password" formControlName="senha" >
+
+    <div class="alert alert-danger" *ngIf="formulario.get('senha')?.invalid && formulario.get('senha')?.touched">
+      Senha é obrigatória e deve ter no mínimo 6 caracteres
+    </div>
+  </div>
+ <div>
+
+ <h2>Dados do livro</h2>
+    <label>Nome do livro</label>
+    <input type="text" formControlName="nomeLivro" >
+
+    <div class="alert alert-danger" *ngIf="formulario.get('nomeLivro')?.invalid && formulario.get('nomeLivro')?.touched">
+    O nome é obrigatorio e no mínimo de 3 caracteres
+    </div>
+  </div>
+
+  <div>
+    <label>Quantidade de páginas</label>
+    <input  type="number" formControlName="paginas">
+
+    <div class="alert alert-danger" *ngIf="formulario.get('paginas')?.invalid && formulario.get('paginas')?.touched">
+      A quantidade de páginas é obrigatória.
+      A quantidade de páginas mínima é 1.
+      A quantidade de páginas máxima é 10000.
+    </div>
+  </div>
+
+  <div>
+    <label>Data de Publicação</label>
+    <input
+      type="date" formControlName="dataPublicacao">
+
+    <div class="alert alert-danger" *ngIf="formulario.get('dataPublicacao')?.invalid && formulario.get('dataPublicacao')?.touched">
+     A data é obrigatória.
+    </div>
+  </div>
+
+  <div>
+    <label >Descrição</label>
+    <textarea name="Descricao" formControlName="descricao"></textarea>
+
+<div class="alert alert-danger" *ngIf="formulario.get('descricao')?.invalid && formulario.get('descricao')?.touched">
+     A descrição é obrigatória.
+     Mínimo de 10 caracteres.
+    </div>
+  </div>
+
+  <div>
+    <label >Gênero</label>
+    <select name="Genero" formControlName="genero"
+    >
+      <option [ngValue]="null">Selecione</option>
+      <option [ngValue]="'Thriller'">Thriller</option>
+      <option [ngValue]="'Romance'">Romance</option>
+      <option [ngValue]="'Aventura'">Aventura</option>
+      <option [ngValue]="'Ficção Científica'">Ficção Científica</option>
+      <option [ngValue]="'Terror'">Terror</option>
+    </select>
+
+    <div class="alert alert-danger" *ngIf="formulario.get('genero')?.invalid && formulario.get('genero')?.touched">
+      Selecione um gênero.
+    </div>
+  </div>
+
+  <div>
+  <label>
+    <input type="checkbox" formControlName="aceite"  >
+    Estar no ranking dos mais vendidos
+  </label>
+</div>
+
+  <div>
+    <p>Gênero da autora</p>
+
+    <label>
+      <input
+        type="radio"
+        value="feminino"
+        formControlName="generoAutor"
+           required
+      >
+      Feminino
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        value="masculino"
+        formControlName="generoAutor"
+        required
+      >
+      Masculino
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        value="Não informado"
+        formControlName="generoAutor"
+        required
+      >
+      Não informado
+    </label>
+
+   <div *ngIf="formulario.get('generoAutor')?.invalid && formulario.get('generoAutor')?.touched">
+  <small>Selecione um gênero.</small>
+</div>
+  </div>
+<div formArrayName="autores">
+  <h3>Em caso  de livros com mais de um autor</h3>
+
+  <div *ngFor="let autor of autores.controls; let i = index">
+    <input [formControlName]="i">
+
+    <button type="button" (click)="removerAutor(i)">
+      Remover
+    </button>
+  </div>
+
+  <button type="button" (click)="adicionarAutor()">
+    + Adicionar autor
+  </button>
+</div>
+
+<div formGroupName="idiomas">
+  <h3>Idiomas</h3>
+
+  <label>
+    <input type="checkbox" formControlName="portugues">
+    Português
+  </label>
+
+  <label>
+    <input type="checkbox" formControlName="ingles">
+    Inglês
+  </label>
+
+  <label>
+    <input type="checkbox" formControlName="espanhol">
+    Espanhol
+  </label>
+</div>
+
+  <button type="submit" [disabled]="formulario.invalid">
+    Enviar
+  </button>
+
+</form>
+
+
+
+
+
+
