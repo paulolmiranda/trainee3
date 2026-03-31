@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Nova Tarefa</h2>
+
+  <div class="mb-3">
+    <label class="form-label">Título</label>
+    <input [(ngModel)]="form.title" name="title" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descrição</label>
+    <input [(ngModel)]="form.description" name="description" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Prazo</label>
+    <input type="date" [(ngModel)]="form.deadline" name="deadline" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select [(ngModel)]="form.status" name="status" class="form-select">
+      <option value="PENDENTE">Pendente</option>
+      <option value="CONCLUIDO">Concluído</option>
+    </select>
+  </div>
+
+  <button type="button" (click)="save()" class="btn btn-success">
+    Salvar
+  </button>
+</div>
