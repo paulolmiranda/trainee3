@@ -1,0 +1,28 @@
+<h2>Adicionar Livro</h2>
+
+<form (ngSubmit)="save()">
+
+  <div class="mb-2">
+    <input 
+      class="form-control"
+      [(ngModel)]="livro.titulo"
+      name="titulo"
+      placeholder="Título"
+      required>
+  </div>
+
+  <div class="mb-2">
+    <input class="form-control" [(ngModel)]="livro.autor" name="autor" placeholder="Autor" required>
+  </div>
+
+  <div class="mb-2">
+    <input type="number" class="form-control" [(ngModel)]="livro.preco" name="preco" placeholder="Preço" required>
+  </div>
+
+  <div class="mb-2">
+    <input class="form-control" [(ngModel)]="livro.genero" name="genero" placeholder="Gênero" required>
+  </div>
+
+  <button class="cadastra">Salvar</button>
+
+</form>
