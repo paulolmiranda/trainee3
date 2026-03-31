@@ -1,0 +1,15 @@
+<h2>Editar Livro</h2>
+
+<form (ngSubmit)="update()">
+
+  <input class="form-control mb-2" [(ngModel)]="livro.titulo" name="titulo">
+
+  <input class="form-control mb-2" [(ngModel)]="livro.autor" name="autor">
+
+  <input class="form-control mb-2" type="number" [(ngModel)]="livro.preco" name="preco">
+
+  <input class="form-control mb-2" [(ngModel)]="livro.genero" name="genero">
+
+  <button class="btn btn-primary">Atualizar</button>
+
+</form>

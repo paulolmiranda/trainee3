@@ -1,0 +1,34 @@
+<h2>Lista de Livros</h2>
+<a class="btn btn-primary mb-3" routerLink="/livros/add">
+  Adicionar Livro
+</a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Autor</th>
+      <th>Preço</th>
+      <th>Gênero</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+
+  <tbody class="tabela">
+    <tr *ngFor="let livro of livros">
+      <td>{{ livro.titulo }}</td>
+      <td>{{ livro.autor }}</td>
+      <td>{{ livro.preco }}</td>
+      <td>{{ livro.genero }}</td>
+
+      <td>
+        <button class="editar" [routerLink]="['/livros/edit', livro.id]" style="margin-right: 5px;">
+          Editar
+        </button><br>
+        <button class="excluir"  (click)="delete(livro.id)">
+          Excluir
+        </button>
+      </td>
+
+    </tr>
+  </tbody>
+</table>
