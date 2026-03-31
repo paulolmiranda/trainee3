@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    
+    <a class="navbar-brand" routerLink="/">Registro de Carros</a>
+    
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Lista de Carros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/novo-carro" routerLinkActive="active">Novo Carro</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

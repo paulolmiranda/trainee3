@@ -1,0 +1,45 @@
+<div class="card mt-4 shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0"> Ficha do Veículo </h4>
+  </div>
+  <div class="card-body">
+    
+    <form [formGroup]="carroForm" (ngSubmit)="salvarCarro()">
+      <div class="row mb-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Marca</label>
+          <input type="text" class="form-control" formControlName="marca">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Modelo</label>
+          <input type="text" class="form-control" formControlName="modelo">
+        </div>
+
+      </div>
+
+      <div class="row mb-3">
+
+        <div class="col-md-4">
+          <label class="form-label">Cor</label>
+          <input type="text" class="form-control" formControlName="cor">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Ano</label>
+          <input type="number" class="form-control" formControlName="ano">
+        </div>
+        
+        <div class="col-md-4">
+          <label class="form-label">Preço (R$)</label>
+          <input type="number" class="form-control" formControlName="preco">
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn btn-success w-100 fw-bold">💾 Salvar Carro</button>
+    </form>
+
+  </div>
+</div>

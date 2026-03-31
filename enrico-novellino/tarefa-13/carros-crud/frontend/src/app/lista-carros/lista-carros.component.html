@@ -1,0 +1,33 @@
+<div class="lista-carros">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2> Cadastro de Carros </h2>
+    <button [routerLink]="['/novo-carro']" class="btn btn-primary"> Adicionar Carro </button>
+  </div>
+
+  <table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Cor</th>
+        <th>Ano</th>
+        <th>Preço</th>
+        <th class="text-center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let carro of carros">
+        <td>{{ carro.marca }}</td>
+        <td>{{ carro.modelo }}</td>
+        <td>{{ carro.cor }}</td>
+        <td>{{ carro.ano }}</td>
+        <td>R$ {{ carro.preco }}</td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/editar-carro', carro.id]"> Editar </button>
+          <button class="btn btn-sm btn-outline-danger" (click)="deletarCarro(carro)"> Apagar </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
